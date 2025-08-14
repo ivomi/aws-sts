@@ -1,0 +1,78 @@
+<form [formGroup]="form" (ngSubmit)="submit()" class="mb-3">
+  <div class="mb-3">
+    <label for="keyId" class="form-label">AccessKeyId</label>
+    <input
+      type="text"
+      class="form-control"
+      id="keyId"
+      formControlName="keyId"
+      required
+    />
+  </div>
+  <div class="mb-3">
+    <label for="secretKey" class="form-label">SecretAccessKey</label>
+    <input
+      type="text"
+      class="form-control"
+      id="secretKey"
+      formControlName="secretKey"
+      required
+    />
+  </div>
+  <div class="mb-3">
+    <label for="serial" class="form-label">SerialNumber ARN</label>
+    <input
+      type="text"
+      class="form-control"
+      id="serial"
+      formControlName="serial"
+      required
+    />
+  </div>
+  <div class="mb-3">
+    <label for="token" class="form-label">TokenCode</label>
+    <input
+      type="text"
+      class="form-control"
+      id="token"
+      formControlName="token"
+      required
+    />
+  </div>
+  <button type="submit" class="btn btn-primary" [disabled]="isLoading()">
+    {{isLoading() ? 'Loading...' : 'Generate'}}
+  </button>
+</form>
+
+@let _key = key(); @if (error()) {
+<div class="alert alert-danger">{{error()}}</div>
+} @else if (_key) {
+<div class="overflow-auto text-start mb-3">
+  <p>Expiration:<br />{{_key.Expiration | date:'medium'}}</p>
+  <div class="mb-2">
+    AccessKeyId:<br />
+    <span class="hover-pointer" (click)="copy(_key.AccessKeyId)"
+      >{{_key.AccessKeyId}}</span
+    >
+  </div>
+  <div class="mb-2">
+    SecretAccessKey:<br />
+    <span class="hover-pointer" (click)="copy(_key.SecretAccessKey)"
+      >{{_key.SecretAccessKey}}</span
+    >
+  </div>
+  <div class="mb-2">
+    SessionToken:<br />
+    <span class="hover-pointer" (click)="copy(_key.SessionToken)"
+      >{{_key.SessionToken}}</span
+    >
+  </div>
+</div>
+<pre class="text-start pb-2">
+[prod-serverless-admin]
+aws_access_key_id = {{_key.AccessKeyId}}
+aws_secret_access_key = {{_key.SecretAccessKey}}
+aws_session_token = {{_key.SessionToken}}
+
+</pre>
+}
